@@ -1,0 +1,90 @@
+type Query {
+  races(season: Int!): [Race!]!
+  race(id: ID!): Race
+  drivers: [Driver!]!
+  driver(id: ID!): Driver
+  constructors: [Constructor!]!
+  constructor(id: ID!): Constructor
+  lapTimes(raceId: ID!): [LapTime!]!
+  driverStandings(season: Int!): [DriverStanding!]!
+  constructorStandings(season: Int!): [ConstructorStanding!]!
+}
+
+type Race {
+  id: ID!
+  season: Int!
+  round: Int!
+  name: String!
+  date: String!
+  circuit: Circuit!
+  results: [Result!]!
+  lapTimes: [LapTime!]!
+}
+
+type Circuit {
+  id: ID!
+  name: String!
+  locality: String!
+  country: String!
+  lat: Float!
+  lng: Float!
+}
+
+type Driver {
+  id: ID!
+  code: String!
+  firstName: String!
+  lastName: String!
+  nationality: String!
+  dateOfBirth: String!
+  number: Int
+  results: [Result!]!
+}
+
+type Constructor {
+  id: ID!
+  name: String!
+  nationality: String!
+  results: [Result!]!
+}
+
+type Result {
+  id: ID!
+  grid: Int!
+  position: Int
+  positionText: String!
+  points: Float!
+  status: String!
+  fastestLapTime: String
+  driver: Driver!
+  constructor: Constructor!
+  race: Race!
+}
+
+type LapTime {
+  id: ID!
+  lap: Int!
+  timeMs: Int!
+  driver: Driver!
+  race: Race!
+}
+
+type DriverStanding {
+  id: ID!
+  season: Int!
+  round: Int!
+  points: Float!
+  position: Int!
+  wins: Int!
+  driver: Driver!
+}
+
+type ConstructorStanding {
+  id: ID!
+  season: Int!
+  round: Int!
+  points: Float!
+  position: Int!
+  wins: Int!
+  constructor: Constructor!
+}

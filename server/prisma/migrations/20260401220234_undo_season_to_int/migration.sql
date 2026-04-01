@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Race" ALTER COLUMN "season" SET DATA TYPE TEXT;
